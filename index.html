@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>给小喵的生日祝福</title>
+    <style>
+      /* 样式部分 */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial Rounded MT Bold", "Helvetica Rounded", Arial,
+          sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #ffafbd, #6ab2ed);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .container {
+        width: 100%;
+        max-width: 800px;
+        text-align: center;
+      }
+      h1 {
+        color: #fff;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        font-size: 2.5rem;
+      }
+
+      /* 信封样式 */
+      .envelope-container {
+        margin: 0 auto 40px;
+        width: 300px;
+        height: 200px;
+        cursor: url(https://free.picui.cn/free/2025/09/28/68d8e6b34317a.png) 0 0,
+          pointer;
+      }
+      .envelope {
+        width: 100%;
+        height: 100%;
+        background: #ebc2c2;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.5s;
+      }
+      .envelope:hover {
+        transform: scale(1.05);
+      }
+      .heart {
+        color: rgb(255, 255, 255);
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+      .envelope-text {
+        color: #ffffff;
+        font-size: 18px;
+      }
+
+      /* 信纸样式 - 初始状态隐藏 */
+      .letter {
+        background: #fff9e6;
+        width: 90%;
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: left;
+        line-height: 1.6;
+        font-size: 18px;
+        color: #5a5a5a;
+        display: none; /* 默认隐藏 */
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s, transform 0.8s;
+        cursor: url(https://free.picui.cn/free/2025/09/27/68d7f0bd589f1.png) 0 0,
+          pointer;
+      }
+      .letter.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      } /* 显示时的状态 */
+
+      .salutation {
+        margin-bottom: 20px;
+        font-weight: bold;
+        color: #ff6b6b;
+      }
+      .signature {
+        text-align: right;
+        margin-top: 30px;
+        font-style: italic;
+        color: #ff6b6b;
+      }
+      .date {
+        text-align: right;
+        margin-top: 5px;
+        font-size: 14px;
+        color: #888;
+      }
+
+      /* 礼物样式 */
+      .gift-container {
+        margin-top: 30px;
+        text-align: center;
+      }
+      .gift {
+        display: inline-block;
+        cursor: pointer;
+        font-size: 50px;
+        transition: transform 0.3s;
+        margin-bottom: 10px;
+        cursor: url(https://free.picui.cn/free/2025/09/27/68d7f0bd589f1.png) 0 0,
+          pointer;
+      }
+      .gift:hover {
+        transform: scale(1.1);
+      }
+      .gift-text {
+        font-size: 14px;
+        color: #666;
+      }
+      .surprise {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        animation: popIn 0.5s forwards;
+      }
+      @keyframes popIn {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .surprise h3 {
+        color: #ff6b6b;
+        margin-bottom: 10px;
+      }
+      .chair-icon {
+        font-size: 60px;
+        margin: 15px 0;
+        color: #8a6642;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>给小喵的生日祝福</h1>
+
+      <!-- 信封 -->
+      <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope">
+          <div class="heart">💗</div>
+          <div class="envelope-text">点击开启祝福</div>
+        </div>
+      </div>
+
+      <!-- 信纸 - 初始状态是隐藏的 -->
+      <div class="letter" id="letter">
+        <div class="letter-content">
+          <div class="salutation">亲爱的小喵，</div>
+          <p>生日快乐！</p>
+          <br />
+          <p>新的一岁，为你送上我最真诚的祝愿：</p>
+          <p>
+            愿你投入心血的游戏项目一切顺利，每个创意都能闪光，每个努力都有回响。
+          </p>
+          <p>
+            愿你记得按时吃饭，天冷加衣，保持活力满满，最好和感冒彻底说再见。
+          </p>
+          <p>愿你能一直拥有自由的时间和愉快的心情，去追逐所有你想做的事。</p>
+          <br />
+          <p>
+            总是记得你和我分享项目进展时，眼睛发亮的样子，那让我觉得特别耀眼。
+          </p>
+          <p>这些和你在一起的日常，就是我最珍惜的宝藏。</p>
+          <br />
+          <p>新的一岁，我会一直在你身边。</p>
+          <div class="signature">爱你的<br />噶乖</div>
+          <div class="date">10.6</div>
+        </div>
+
+        <!-- 礼物 -->
+        <div class="gift-container">
+          <div class="gift" id="gift">🎁</div>
+          <div class="gift-text">点击礼物获取惊喜</div>
+          <div class="surprise" id="surprise">
+            <h3>恭喜获得一把舒服的椅子！</h3>
+            <div class="chair-icon">💺</div>
+            <p>希望这把椅子能陪伴你度过每一个专注创作的时光！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 修复要点：确保在DOM加载完成后才绑定事件[citation:4][citation:7]
+      document.addEventListener("DOMContentLoaded", function () {
+        // 1. 获取元素
+        const envelopeContainer = document.getElementById("envelopeContainer");
+        const letter = document.getElementById("letter");
+        const gift = document.getElementById("gift");
+        const surprise = document.getElementById("surprise");
+
+        // 2. 为信封绑定点击事件
+        envelopeContainer.addEventListener("click", function () {
+          // 隐藏信封
+          this.style.display = "none";
+          // 显示信纸
+          letter.classList.add("show");
+        });
+
+        // 3. 为礼物绑定点击事件
+        gift.addEventListener("click", function () {
+          // 切换惊喜内容的显示/隐藏
+          if (surprise.style.display === "block") {
+            surprise.style.display = "none";
+          } else {
+            surprise.style.display = "block";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+`
